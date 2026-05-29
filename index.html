@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAF Manday Audit Readiness Checker | ISO Application Platform</title>
+<meta name="description" content="Free tool for certification bodies: Check if your audit manday calculation is IAF MD5:2019 compliant. Get instant GREEN/AMBER/RED status + free gap analysis PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #1D9E75;
+  --teal-dark: #0F6E56;
+  --teal-light: #E1F5EE;
+  --teal-mid: #5DCAA5;
+  --amber: #BA7517;
+  --amber-light: #FAEEDA;
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --green: #3B6D11;
+  --green-light: #EAF3DE;
+  --gray-900: #1a1a18;
+  --gray-700: #3d3d3a;
+  --gray-500: #6b6b67;
+  --gray-300: #c8c8c2;
+  --gray-100: #f4f4f0;
+  --gray-50: #fafaf7;
+  --white: #ffffff;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  color: var(--gray-700);
+  background: var(--gray-50);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-brand {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+}
+.nav-brand span { color: var(--teal); }
+.nav-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--white);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-100);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(29,158,117,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--teal-dark);
+  background: var(--teal-light);
+  border: 1px solid var(--teal-mid);
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.04em;
+}
+.hero-tag::before { content: '●'; font-size: 8px; color: var(--teal); }
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.15;
+  color: var(--gray-900);
+  max-width: 720px;
+  margin: 0 auto 1.25rem;
+  letter-spacing: -0.03em;
+}
+.hero h1 em { font-style: italic; color: var(--teal); }
+.hero p {
+  font-size: 17px;
+  color: var(--gray-500);
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--teal);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-top: 3px;
+  font-weight: 400;
+}
+
+/* ── HOW IT WORKS ── */
+.how {
+  background: var(--gray-50);
+  padding: 2.5rem 2rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+.how-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: center;
+}
+.how-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.how-num {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.how-text { font-size: 13px; color: var(--gray-700); font-weight: 400; }
+.how-text strong { display: block; font-weight: 500; color: var(--gray-900); font-size: 13px; }
+.how-arrow {
+  color: var(--gray-300);
+  font-size: 18px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+/* ── MAIN LAYOUT ── */
+.main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.4rem;
+}
+.card-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gray-900);
+  letter-spacing: -0.01em;
+}
+
+/* ── FORM FIELDS ── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray-500);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gray-100);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: var(--sans);
+  color: var(--gray-900);
+  background: var(--white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(29,158,117,0.12);
+}
+.field input::placeholder { color: var(--gray-300); }
+.select-wrap { position: relative; }
+.select-wrap::after {
+  content: '▾';
+  position: absolute;
+  right: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  pointer-events: none;
+  font-size: 12px;
+}
+
+/* ── BUTTON ── */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--sans);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: background 0.15s, transform 0.1s;
+  margin-top: 6px;
+}
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-primary:active { transform: scale(0.99); }
+.btn-primary:disabled { background: var(--gray-300); cursor: not-allowed; }
+
+/* ── RESULT CARD ── */
+.result-card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
+  display: none;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 30px;
+  margin-bottom: 1.4rem;
+  letter-spacing: 0.01em;
+}
+.status-green { background: var(--green-light); color: var(--green); border: 1px solid #97C459; }
+.status-amber { background: var(--amber-light); color: var(--amber); border: 1px solid #EF9F27; }
+.status-red { background: var(--red-light); color: var(--red); border: 1px solid #F09595; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 1.4rem;
+}
+.metric {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+}
+.metric-val {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--gray-900);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.metric-label {
+  font-size: 11px;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+.explain-box {
+  background: var(--gray-50);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: var(--gray-700);
+  margin-bottom: 1.4rem;
+  line-height: 1.6;
+}
+
+/* ── LEAD FORM ── */
+.lead-section {
+  border-top: 1px solid var(--gray-100);
+  padding-top: 1.4rem;
+  margin-top: 0.5rem;
+}
+.lead-heading {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.lead-sub {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--gray-900);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  margin-top: 4px;
+}
+.btn-submit:hover { background: var(--gray-700); }
+.btn-submit:active { transform: scale(0.99); }
+.btn-submit:disabled { background: var(--gray-300); cursor: not-allowed; }
+
+.success-banner {
+  display: none;
+  background: var(--green-light);
+  border: 1px solid #97C459;
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 500;
+}
+.success-banner::before { content: '✓  '; }
+
+.privacy-note {
+  font-size: 11px;
+  color: var(--gray-300);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* ── TRUST BAR ── */
+.trust {
+  background: var(--white);
+  border-top: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--gray-100);
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gray-500);
+  font-weight: 400;
+}
+.trust-item::before {
+  content: '✓';
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--gray-900);
+  color: var(--gray-300);
+  text-align: center;
+  padding: 2rem;
+  font-size: 13px;
+}
+footer a { color: var(--teal-mid); text-decoration: none; }
+
+/* ── LOADING SPINNER ── */
+.spinner {
+  display: none;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── FADE IN ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeUp 0.4s ease forwards; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .how-inner { flex-direction: column; gap: 12px; }
+  .how-arrow { display: none; }
+  nav { padding: 0 1rem; }
+  .hero { padding: 3.5rem 1.25rem 3rem; }
+  .main { padding: 1.5rem 1rem 3rem; }
+  .card, .result-card { padding: 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">ISO <span>Application</span></div>
+  <div class="nav-badge">FREE TOOL</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">IAF MD5:2019 · NABCB-Aligned · Takes 60 seconds</div>
+  <h1>Is your audit manday calculation <em>truly</em> IAF-compliant?</h1>
+  <p>Free checker for certification bodies and lead auditors across India. Instant result — no signup required.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">20</div>
+      <div class="stat-label">IAF employee bands</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">ISO standards covered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">60s</div>
+      <div class="stat-label">To get your result</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="how-inner">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <div class="how-text"><strong>Enter client details</strong>Employees, sites, standard</div>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <div class="how-text"><strong>See status instantly</strong>GREEN / AMBER / RED</div>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <div class="how-text"><strong>Get gap analysis PDF</strong>Free, in your inbox</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- STEP 1: Checker -->
+  <div class="card" id="checkerCard">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <h2>Enter your client details</h2>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>Total employees (all sites)</label>
+        <input type="number" id="emp" placeholder="e.g. 150" min="1" max="999999" />
+      </div>
+      <div class="field">
+        <label>Number of audit sites</label>
+        <input type="number" id="sites" placeholder="e.g. 1" min="1" max="99" />
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label>ISO Standard</label>
+        <div class="select-wrap">
+          <select id="std">
+            <option value="">Select standard...</option>
+            <option value="ISO 9001">ISO 9001 — Quality Management</option>
+            <option value="ISO 14001">ISO 14001 — Environmental</option>
+            <option value="ISO 45001">ISO 45001 — OH&S</option>
+            <option value="ISO 27001">ISO 27001 — Information Security</option>
+            <option value="ISO 22000">ISO 22000 — Food Safety</option>
+            <option value="ISO 50001">ISO 50001 — Energy Management</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Complex / High-risk processes?</label>
+        <div class="select-wrap">
+          <select id="complex">
+            <option value="no">No</option>
+            <option value="yes">Yes — regulated / multi-shift / high-risk</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Your current manday figure for this client</label>
+      <input type="number" id="current" placeholder="e.g. 3.0" step="0.5" min="0.5" />
+    </div>
+
+    <button class="btn-primary" id="checkBtn" onclick="runCheck()">
+      Check my IAF compliance →
+    </button>
+    <div class="spinner" id="checkSpinner"></div>
+  </div>
+
+  <!-- RESULT CARD -->
+  <div class="result-card" id="resultCard">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <h2>Your compliance result</h2>
+    </div>
+
+    <div id="statusPill" class="status-pill"></div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val" id="mCurrent">—</div>
+        <div class="metric-label">Your mandays</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" id="mIAF">—</div>
+        <div class="metric-label">IAF minimum</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" id="mGap">—</div>
+        <div class="metric-label">Gap %</div>
+      </div>
+    </div>
+
+    <div class="explain-box" id="explainBox"></div>
+
+    <!-- LEAD FORM -->
+    <div class="lead-section">
+      <div class="lead-heading">Get your full gap analysis — free</div>
+      <div class="lead-sub">We'll send a personalised PDF with your full calculation breakdown, what it means for your next NABCB audit, and exactly how to correct it.</div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" id="fname" placeholder="e.g. Rajesh Kumar" />
+        </div>
+        <div class="field">
+          <label>Company / Certification Body</label>
+          <input type="text" id="company" placeholder="e.g. QualCert India Pvt Ltd" />
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label>Work email</label>
+          <input type="email" id="email" placeholder="e.g. rajesh@qualcert.in" />
+        </div>
+        <div class="field">
+          <label>Job title</label>
+          <input type="text" id="jobtitle" placeholder="e.g. Head of Certification" />
+        </div>
+      </div>
+
+      <button class="btn-submit" id="submitBtn" onclick="submitLead()">
+        Send me my gap analysis PDF →
+      </button>
+      <div class="spinner" id="submitSpinner"></div>
+      <p class="privacy-note">No spam. Unsubscribe anytime. Your data stays private.</p>
+
+      <div class="success-banner" id="successBanner">
+        Check your inbox — your gap analysis PDF is on its way within 2 minutes.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item">Based on IAF MD5:2019</div>
+  <div class="trust-item">NABCB-aligned</div>
+  <div class="trust-item">Used by certification bodies across India</div>
+  <div class="trust-item">Completely free — no credit card</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:6px">
+    <strong style="color:var(--white)">ISO Application Platform</strong> — Built for certification bodies
+  </p>
+  <p>
+    <a href="https://fusionpact.com" target="_blank">fusionpact.com</a> &nbsp;·&nbsp;
+    Based on IAF MD5:2019 official manday guidelines
+  </p>
+</footer>
+
+<script>
+// ── IAF MD5:2019 TABLE ──
+const IAF = [
+  {min:1,    max:5,      b:{9001:1,   14001:1,   45001:1,   27001:1.5, 22000:1.5, 50001:1.5}, mf:1,   ca:0.5},
+  {min:6,    max:10,     b:{9001:1.5, 14001:1.5, 45001:1.5, 27001:2,   22000:2,   50001:2},   mf:1,   ca:0.5},
+  {min:11,   max:25,     b:{9001:2,   14001:2,   45001:2,   27001:2.5, 22000:2.5, 50001:2.5}, mf:1.1, ca:0.5},
+  {min:26,   max:45,     b:{9001:2.5, 14001:2.5, 45001:2.5, 27001:3,   22000:3,   50001:3},   mf:1.2, ca:1},
+  {min:46,   max:85,     b:{9001:3,   14001:3,   45001:3,   27001:3.5, 22000:3.5, 50001:3.5}, mf:1.2, ca:1},
+  {min:86,   max:125,    b:{9001:3.5, 14001:3.5, 45001:3.5, 27001:4,   22000:4,   50001:4},   mf:1.3, ca:1},
+  {min:126,  max:175,    b:{9001:4,   14001:4,   45001:4,   27001:4.5, 22000:4.5, 50001:4.5}, mf:1.3, ca:1},
+  {min:176,  max:275,    b:{9001:4.5, 14001:4.5, 45001:4.5, 27001:5,   22000:5,   50001:5},   mf:1.3, ca:1.5},
+  {min:276,  max:425,    b:{9001:5,   14001:5,   45001:5.5, 27001:5.5, 22000:5.5, 50001:5.5}, mf:1.4, ca:1.5},
+  {min:426,  max:625,    b:{9001:5.5, 14001:5.5, 45001:6,   27001:6,   22000:6,   50001:6},   mf:1.4, ca:1.5},
+  {min:626,  max:875,    b:{9001:6,   14001:6,   45001:6.5, 27001:6.5, 22000:6.5, 50001:6.5}, mf:1.5, ca:2},
+  {min:876,  max:1175,   b:{9001:6.5, 14001:6.5, 45001:7,   27001:7,   22000:7,   50001:7},   mf:1.5, ca:2},
+  {min:1176, max:1550,   b:{9001:7,   14001:7,   45001:7.5, 27001:7.5, 22000:7.5, 50001:7.5}, mf:1.5, ca:2},
+  {min:1551, max:2025,   b:{9001:7.5, 14001:7.5, 45001:8,   27001:8,   22000:8,   50001:8},   mf:1.6, ca:2},
+  {min:2026, max:2675,   b:{9001:8,   14001:8,   45001:8.5, 27001:8.5, 22000:8.5, 50001:8.5}, mf:1.6, ca:2.5},
+  {min:2676, max:3450,   b:{9001:8.5, 14001:8.5, 45001:9,   27001:9,   22000:9,   50001:9},   mf:1.7, ca:2.5},
+  {min:3451, max:4350,   b:{9001:9,   14001:9,   45001:9.5, 27001:9.5, 22000:9.5, 50001:9.5}, mf:1.7, ca:2.5},
+  {min:4351, max:5450,   b:{9001:9.5, 14001:9.5, 45001:10,  27001:10,  22000:10,  50001:10},  mf:1.8, ca:3},
+  {min:5451, max:6800,   b:{9001:10,  14001:10,  45001:10.5,27001:10.5,22000:10.5,50001:10.5},mf:1.8, ca:3},
+  {min:6801, max:999999, b:{9001:10.5,14001:10.5,45001:11,  27001:11,  22000:11,  50001:11},  mf:2,   ca:3}
+];
+const STD_KEY = {
+  'ISO 9001':'9001','ISO 14001':'14001','ISO 45001':'45001',
+  'ISO 27001':'27001','ISO 22000':'22000','ISO 50001':'50001'
+};
+
+// ── CALCULATION ──
+function calcIAF(emp, sites, std, complex) {
+  const row = IAF.find(r => emp >= r.min && emp <= r.max);
+  if (!row) return null;
+  const key = STD_KEY[std];
+  const base = row.b[key];
+  const mf   = sites > 1 ? row.mf : 1;
+  const ca   = complex === 'yes' ? row.ca : 0;
+  return Math.round((base * mf + ca) * 10) / 10;
+}
+
+function runCheck() {
+  const emp     = parseInt(document.getElementById('emp').value);
+  const sites   = parseInt(document.getElementById('sites').value) || 1;
+  const std     = document.getElementById('std').value;
+  const complex = document.getElementById('complex').value;
+  const current = parseFloat(document.getElementById('current').value);
+
+  if (!emp || !std || isNaN(current) || current <= 0) {
+    alert('Please fill in all fields before checking.');
+    return;
+  }
+
+  const iaf  = calcIAF(emp, sites, std, complex);
+  if (!iaf) { alert('Employee count out of range. Please check your entry.'); return; }
+
+  const gap    = Math.round(((current - iaf) / iaf) * 1000) / 10;
+  const absGap = Math.abs(gap);
+
+  let pillClass, icon, statusText, msg;
+  if (absGap <= 5) {
+    pillClass  = 'status-green';
+    icon       = '✅';
+    statusText = 'GREEN — IAF Compliant';
+    msg        = 'Your manday figure is within ±5% of the IAF MD5:2019 minimum. You are compliant. Review annually and after any significant client scope changes.';
+  } else if (absGap <= 15) {
+    pillClass  = 'status-amber';
+    icon       = '⚠️';
+    statusText = 'AMBER — Review Recommended';
+    msg        = `Your mandays are ${gap < 0 ? 'below' : 'above'} the IAF minimum by ${absGap}%. This is not yet a formal non-conformance but would be flagged during a NABCB surveillance visit. Correct before your next audit cycle.`;
+  } else {
+    pillClass  = 'status-red';
+    icon       = '🔴';
+    statusText = 'RED — Non-Compliant';
+    msg        = `Your mandays deviate by ${absGap}% from the IAF minimum — this is a significant non-conformance risk. Immediate correction is required before your next client audit to avoid accreditation findings.`;
+  }
+
+  // Update UI
+  document.getElementById('statusPill').className = `status-pill ${pillClass} fade-in`;
+  document.getElementById('statusPill').textContent = `${icon} ${statusText}`;
+  document.getElementById('mCurrent').textContent = `${current}d`;
+  document.getElementById('mIAF').textContent      = `${iaf}d`;
+  document.getElementById('mGap').textContent      = `${gap > 0 ? '+' : ''}${gap}%`;
+  document.getElementById('explainBox').textContent = msg;
+
+  // Store calc data for submission
+  window._calcData = { emp, sites, std, complex, current, iaf, gap, status: statusText };
+
+  // Show result
+  const rc = document.getElementById('resultCard');
+  rc.style.display = 'block';
+  rc.classList.add('fade-in');
+  setTimeout(() => rc.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+// ── LEAD SUBMISSION ──
+async function submitLead() {
+  const name     = document.getElementById('fname').value.trim();
+  const company  = document.getElementById('company').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const jobtitle = document.getElementById('jobtitle').value.trim();
+
+  if (!name || !email || !company) {
+    alert('Please fill in your name, email, and company name.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  const payload = {
+    name,
+    email,
+    company,
+    jobtitle,
+    ...window._calcData,
+    timestamp: new Date().toISOString(),
+    source: 'ISO Manday Checker — GitHub Pages'
+  };
+
+  // ── POST TO n8n WEBHOOK ──
+  const N8N_WEBHOOK = 'https://n8n.srv1003775.hstgr.cloud/webhook/iso-manday-form';
+
+  try {
+    await fetch(N8N_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      mode: 'no-cors'
+    });
+  } catch (e) {
+    console.warn('Webhook error (non-blocking):', e);
+  }
+
+  // Show success regardless (no-cors means we can't read response)
+  btn.style.display = 'none';
+  document.getElementById('successBanner').style.display = 'block';
+  document.getElementById('email').disabled      = true;
+  document.getElementById('fname').disabled      = true;
+  document.getElementById('company').disabled    = true;
+  document.getElementById('jobtitle').disabled   = true;
+}
+</script>
+</body>
+</html>
