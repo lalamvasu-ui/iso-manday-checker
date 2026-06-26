@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IAF Manday Audit Readiness Checker | ISO Application Platform</title>
-<meta name="description" content="Free tool for certification bodies: Check if your audit manday calculation is IAF MD5:2023 (Issue 4) compliant under Global Accreditation Cooperation. Get instant GREEN/AMBER/RED status + free gap analysis PDF.">
+<meta name="description" content="Free tool for certification bodies worldwide: Check if your audit manday calculation is IAF MD5:2023 (Issue 4) compliant under Global Accreditation Cooperation. Instant GREEN/AMBER/RED status + free gap analysis PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -35,10 +35,17 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-family: var(--sans); color: var(--gray-700); background: var(--gray-50); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
 nav { background: var(--white); border-bottom: 1px solid var(--gray-100); padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
 .nav-brand { font-family: var(--serif); font-size: 18px; color: var(--gray-900); letter-spacing: -0.02em; }
 .nav-brand span { color: var(--teal); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
 .nav-badge { font-size: 11px; font-weight: 500; background: var(--teal-light); color: var(--teal-dark); padding: 4px 10px; border-radius: 20px; letter-spacing: 0.03em; }
+.nav-cta { font-size: 12px; font-weight: 600; background: var(--teal); color: var(--white); padding: 7px 14px; border-radius: 20px; text-decoration: none; letter-spacing: 0.02em; transition: background 0.15s; white-space: nowrap; }
+.nav-cta:hover { background: var(--teal-dark); }
+
+/* HERO */
 .hero { background: var(--white); padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid var(--gray-100); position: relative; overflow: hidden; }
 .hero::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 600px; height: 300px; background: radial-gradient(ellipse, rgba(29,158,117,0.07) 0%, transparent 70%); pointer-events: none; }
 .gaci-banner { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; color: #5a3e00; background: #FFF8E1; border: 1px solid #FFD54F; padding: 6px 14px; border-radius: 20px; margin-bottom: 1rem; }
@@ -46,11 +53,13 @@ nav { background: var(--white); border-bottom: 1px solid var(--gray-100); paddin
 .hero-tag::before { content: '●'; font-size: 8px; color: var(--teal); }
 .hero h1 { font-family: var(--serif); font-size: clamp(32px, 5vw, 54px); line-height: 1.15; color: var(--gray-900); max-width: 720px; margin: 0 auto 1.25rem; letter-spacing: -0.03em; }
 .hero h1 em { font-style: italic; color: var(--teal); }
-.hero p { font-size: 17px; color: var(--gray-500); max-width: 500px; margin: 0 auto 2.5rem; font-weight: 300; }
+.hero p { font-size: 17px; color: var(--gray-500); max-width: 540px; margin: 0 auto 2.5rem; font-weight: 300; }
 .hero-stats { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
 .stat { text-align: center; }
 .stat-num { font-family: var(--serif); font-size: 28px; color: var(--teal); line-height: 1; }
 .stat-label { font-size: 12px; color: var(--gray-500); margin-top: 3px; font-weight: 400; }
+
+/* HOW */
 .how { background: var(--gray-50); padding: 2.5rem 2rem; border-bottom: 1px solid var(--gray-100); }
 .how-inner { max-width: 700px; margin: 0 auto; display: flex; align-items: center; gap: 0; justify-content: center; }
 .how-step { display: flex; align-items: center; gap: 10px; flex: 1; }
@@ -58,6 +67,28 @@ nav { background: var(--white); border-bottom: 1px solid var(--gray-100); paddin
 .how-text { font-size: 13px; color: var(--gray-700); font-weight: 400; }
 .how-text strong { display: block; font-weight: 500; color: var(--gray-900); font-size: 13px; }
 .how-arrow { color: var(--gray-300); font-size: 18px; padding: 0 6px; flex-shrink: 0; }
+
+/* PAIN POINTS SECTION */
+.pain { background: var(--white); border-bottom: 3px solid var(--gray-100); padding: 4rem 2rem; }
+.pain-inner { max-width: 900px; margin: 0 auto; }
+.pain-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 1rem; }
+.pain-title { font-family: var(--serif); font-size: clamp(26px, 4vw, 40px); color: var(--gray-900); line-height: 1.2; letter-spacing: -0.02em; max-width: 640px; margin-bottom: 0.75rem; }
+.pain-sub { font-size: 16px; color: var(--gray-500); font-weight: 300; max-width: 560px; margin-bottom: 3rem; }
+.pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pain-card { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: var(--radius); padding: 1.5rem; position: relative; border-top: 3px solid transparent; transition: border-color 0.2s, box-shadow 0.2s; }
+.pain-card:hover { border-top-color: var(--red); box-shadow: 0 4px 16px rgba(163,45,45,0.08); }
+.pain-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+.pain-card h3 { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; line-height: 1.4; }
+.pain-card p { font-size: 13px; color: var(--gray-500); line-height: 1.6; font-weight: 300; }
+.pain-cta-row { margin-top: 2.5rem; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.pain-cta-text { font-size: 14px; color: var(--gray-500); font-weight: 300; }
+.pain-cta-text strong { color: var(--gray-900); font-weight: 500; }
+.btn-platform { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; background: var(--gray-900); color: var(--white); padding: 12px 22px; border-radius: var(--radius-sm); text-decoration: none; transition: background 0.15s, transform 0.1s; }
+.btn-platform:hover { background: var(--gray-700); transform: translateY(-1px); }
+.btn-platform-teal { background: var(--teal); }
+.btn-platform-teal:hover { background: var(--teal-dark); }
+
+/* MAIN FORM AREA */
 .main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
 .card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius); padding: 1.75rem; margin-bottom: 1.25rem; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
 .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.4rem; }
@@ -76,6 +107,8 @@ nav { background: var(--white); border-bottom: 1px solid var(--gray-100); paddin
 .btn-primary:hover { background: var(--teal-dark); }
 .btn-primary:active { transform: scale(0.99); }
 .btn-primary:disabled { background: var(--gray-300); cursor: not-allowed; }
+
+/* RESULT */
 .result-card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius); padding: 1.75rem; margin-bottom: 1.25rem; display: none; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
 .status-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 30px; margin-bottom: 1.4rem; letter-spacing: 0.01em; }
 .status-green { background: var(--green-light); color: var(--green); border: 1px solid #97C459; }
@@ -86,6 +119,20 @@ nav { background: var(--white); border-bottom: 1px solid var(--gray-100); paddin
 .metric-val { font-family: var(--serif); font-size: 26px; color: var(--gray-900); line-height: 1; margin-bottom: 4px; }
 .metric-label { font-size: 11px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
 .explain-box { background: var(--gray-50); border-left: 3px solid var(--teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 16px; font-size: 14px; color: var(--gray-700); margin-bottom: 1.4rem; line-height: 1.6; }
+
+/* DYNAMIC RESULT CTA */
+.result-platform-cta { display: none; border-radius: var(--radius-sm); padding: 16px 20px; margin-bottom: 1.4rem; }
+.result-platform-cta.green-cta { background: var(--teal-light); border: 1px solid var(--teal-mid); }
+.result-platform-cta.amber-cta { background: var(--amber-light); border: 1px solid #EF9F27; }
+.result-platform-cta.red-cta { background: var(--red-light); border: 1px solid #F09595; }
+.result-platform-cta p { font-size: 13px; color: var(--gray-700); margin-bottom: 10px; line-height: 1.5; }
+.result-platform-cta p strong { color: var(--gray-900); }
+.btn-result-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: var(--radius-sm); text-decoration: none; transition: opacity 0.15s; }
+.green-cta .btn-result-cta { background: var(--teal); color: var(--white); }
+.amber-cta .btn-result-cta { background: var(--amber); color: var(--white); }
+.red-cta .btn-result-cta { background: var(--red); color: var(--white); }
+.btn-result-cta:hover { opacity: 0.88; }
+
 .lead-section { border-top: 1px solid var(--gray-100); padding-top: 1.4rem; margin-top: 0.5rem; }
 .lead-heading { font-family: var(--serif); font-size: 20px; color: var(--gray-900); margin-bottom: 4px; letter-spacing: -0.02em; }
 .lead-sub { font-size: 13px; color: var(--gray-500); margin-bottom: 1.2rem; font-weight: 300; }
@@ -96,32 +143,87 @@ nav { background: var(--white); border-bottom: 1px solid var(--gray-100); paddin
 .success-banner { display: none; background: var(--green-light); border: 1px solid #97C459; border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 12px; font-size: 14px; color: var(--green); font-weight: 500; }
 .success-banner::before { content: '✓  '; }
 .privacy-note { font-size: 11px; color: var(--gray-300); text-align: center; margin-top: 8px; }
+
+/* PLATFORM CTA SECTION */
+.platform-cta-section { background: var(--gray-900); padding: 5rem 2rem; text-align: center; }
+.platform-cta-inner { max-width: 800px; margin: 0 auto; }
+.platform-cta-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-mid); margin-bottom: 1.25rem; }
+.platform-cta-title { font-family: var(--serif); font-size: clamp(28px, 4vw, 44px); color: var(--white); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.platform-cta-title em { font-style: italic; color: var(--teal-mid); }
+.platform-cta-sub { font-size: 16px; color: rgba(255,255,255,0.55); font-weight: 300; max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7; }
+.platform-features { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.platform-feature { display: flex; align-items: center; gap: 8px; font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 400; }
+.platform-feature::before { content: '✓'; color: var(--teal-mid); font-weight: 700; font-size: 14px; }
+.platform-cta-btns { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+.btn-platform-lg { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; padding: 15px 28px; border-radius: var(--radius-sm); text-decoration: none; transition: background 0.15s, transform 0.1s; }
+.btn-platform-lg:hover { transform: translateY(-2px); }
+.btn-platform-lg.primary { background: var(--teal); color: var(--white); }
+.btn-platform-lg.primary:hover { background: var(--teal-dark); }
+.btn-platform-lg.secondary { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.2); }
+.btn-platform-lg.secondary:hover { background: rgba(255,255,255,0.16); }
+
+/* TRUST BAR */
 .trust { background: var(--white); border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100); padding: 1.25rem 2rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
 .trust-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-500); font-weight: 400; }
 .trust-item::before { content: '✓'; color: var(--teal); font-weight: 600; font-size: 13px; }
-footer { background: var(--gray-900); color: var(--gray-300); text-align: center; padding: 2rem; font-size: 13px; }
+
+/* FOOTER */
+footer { background: #111110; color: var(--gray-300); text-align: center; padding: 2.5rem 2rem; font-size: 13px; }
 footer a { color: var(--teal-mid); text-decoration: none; }
+footer a:hover { color: var(--teal); }
+.footer-links { display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 1rem; flex-wrap: wrap; }
+.footer-links a { font-size: 13px; font-weight: 500; }
+
+/* ANIMATIONS */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .fade-in { animation: fadeUp 0.4s ease forwards; }
-@media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } .metrics { grid-template-columns: 1fr 1fr; } .how-inner { flex-direction: column; gap: 12px; } .how-arrow { display: none; } nav { padding: 0 1rem; } .hero { padding: 3.5rem 1.25rem 3rem; } .main { padding: 1.5rem 1rem 3rem; } .card, .result-card { padding: 1.25rem; } }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .pain-grid { grid-template-columns: 1fr 1fr; }
+  .platform-features { gap: 1rem; }
+}
+@media (max-width: 600px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .how-inner { flex-direction: column; gap: 12px; }
+  .how-arrow { display: none; }
+  nav { padding: 0 1rem; }
+  .nav-cta { display: none; }
+  .hero { padding: 3.5rem 1.25rem 3rem; }
+  .pain { padding: 3rem 1.25rem; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .main { padding: 1.5rem 1rem 3rem; }
+  .card, .result-card { padding: 1.25rem; }
+  .platform-cta-section { padding: 3rem 1.25rem; }
+}
 </style>
 </head>
 <body>
+
+<!-- NAV -->
 <nav>
   <div class="nav-brand">ISO <span>Application</span></div>
-  <div class="nav-badge">FREE TOOL</div>
+  <div class="nav-right">
+    <div class="nav-badge">FREE TOOL</div>
+    <a href="https://www.isoapplication.com/" target="_top" class="nav-cta">Explore Platform →</a>
+  </div>
 </nav>
+
+<!-- HERO -->
 <section class="hero">
   <div class="gaci-banner">🌐 Now aligned with Global Accreditation Cooperation (GACI) · Formerly IAF + ILAC · Operational Jan 2026</div>
   <div class="hero-tag">IAF MD5:2023 (Issue 4) · NABCB-Aligned · Takes 60 seconds</div>
   <h1>Is your audit manday calculation <em>truly</em> compliant?</h1>
-  <p>Free checker for certification bodies and lead auditors across India. Instant result — no signup required.</p>
+  <p>Free checker for certification bodies and lead auditors worldwide. Instant result — no signup required.</p>
   <div class="hero-stats">
     <div class="stat"><div class="stat-num">20</div><div class="stat-label">IAF employee bands</div></div>
     <div class="stat"><div class="stat-num">6</div><div class="stat-label">ISO standards covered</div></div>
     <div class="stat"><div class="stat-num">60s</div><div class="stat-label">To get your result</div></div>
   </div>
 </section>
+
+<!-- HOW IT WORKS -->
 <section class="how">
   <div class="how-inner">
     <div class="how-step"><div class="how-num">1</div><div class="how-text"><strong>Enter client details</strong>Employees, sites, standard</div></div>
@@ -131,6 +233,53 @@ footer a { color: var(--teal-mid); text-decoration: none; }
     <div class="how-step"><div class="how-num">3</div><div class="how-text"><strong>Get gap analysis PDF</strong>Free, in your inbox</div></div>
   </div>
 </section>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="pain-inner">
+    <div class="pain-eyebrow">Why most CBs are at risk</div>
+    <h2 class="pain-title">IAF MD5:2023 Issue 4 changed the rules. Most certification bodies haven't caught up.</h2>
+    <p class="pain-sub">These are the compliance gaps we see in certification bodies across NABCB, UKAS, ANAB, and DAkkS-accredited organisations every week.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-icon">📊</span>
+        <h3>Mandays still calculated in Excel</h3>
+        <p>One formula error, one wrong employee band — and you're under-auditing a client. Accreditation bodies are flagging this during surveillance.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">⏰</span>
+        <h3>Audit programs not updated after Issue 4</h3>
+        <p>IAF MD5:2023 introduced new calculation rules. Many CBs updated their certificates but never recalculated existing client audit durations.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🔀</span>
+        <h3>Inconsistent calculations across auditors</h3>
+        <p>Different auditors in the same CB calculate the same client differently. No single source of truth for what IAF MD5:2023 mandates.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🏢</span>
+        <h3>Multi-site complexity miscalculated</h3>
+        <p>Multi-site clients require multiplication factors that most CBs apply incorrectly. The margin for error grows with every additional site.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">📋</span>
+        <h3>No audit trail for accreditation visits</h3>
+        <p>When NABCB or UKAS asks how you calculated mandays for a specific client, most CBs can't produce a documented, structured answer.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🔄</span>
+        <h3>Scheme expansion means manual recalculation</h3>
+        <p>Every time you add a new ISO scheme, every client's manday needs recalculating. Done manually, this takes days — and introduces new errors.</p>
+      </div>
+    </div>
+    <div class="pain-cta-row">
+      <p class="pain-cta-text"><strong>This free checker identifies your compliance status in 60 seconds.</strong><br>ISO Application Platform automates it permanently for your entire CB.</p>
+      <a href="https://www.isoapplication.com/" target="_top" class="btn-platform btn-platform-teal">See ISO Application Platform →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CHECKER -->
 <main class="main">
   <div class="card" id="checkerCard">
     <div class="card-header"><div class="card-num">1</div><h2>Enter your client details</h2></div>
@@ -145,6 +294,7 @@ footer a { color: var(--teal-mid); text-decoration: none; }
     <div class="field"><label>Your current manday figure for this client</label><input type="number" id="current" placeholder="e.g. 3.0" step="0.5" min="0.5" /></div>
     <button class="btn-primary" id="checkBtn" onclick="runCheck()">Check my compliance →</button>
   </div>
+
   <div class="result-card" id="resultCard">
     <div class="card-header"><div class="card-num">2</div><h2>Your compliance result</h2></div>
     <div id="statusPill" class="status-pill"></div>
@@ -154,6 +304,21 @@ footer a { color: var(--teal-mid); text-decoration: none; }
       <div class="metric"><div class="metric-val" id="mGap">—</div><div class="metric-label">Gap %</div></div>
     </div>
     <div class="explain-box" id="explainBox"></div>
+
+    <!-- DYNAMIC PLATFORM CTA BASED ON RESULT -->
+    <div class="result-platform-cta green-cta" id="ctaGreen">
+      <p>✅ <strong>Great — you're compliant for this client.</strong> But are you compliant across your entire portfolio? ISO Application Platform automates IAF MD5:2023 calculations for every client, every scheme, every audit cycle — so you never have to run this check manually again.</p>
+      <a href="https://www.isoapplication.com/" target="_top" class="btn-result-cta">Automate for your entire CB →</a>
+    </div>
+    <div class="result-platform-cta amber-cta" id="ctaAmber">
+      <p>⚠️ <strong>You're in the amber zone — a NABCB surveillance finding is likely.</strong> ISO Application Platform can automatically correct your manday calculations across all clients and generate audit-ready compliance reports before your next surveillance visit.</p>
+      <a href="https://www.isoapplication.com/" target="_top" class="btn-result-cta">Fix it permanently with ISO Application →</a>
+    </div>
+    <div class="result-platform-cta red-cta" id="ctaRed">
+      <p>🔴 <strong>This is a non-conformance risk that needs immediate correction.</strong> ISO Application Platform calculates the correct mandays for every client in your portfolio, generates IAF-aligned audit programs, and produces documentation for your next NABCB or UKAS surveillance.</p>
+      <a href="https://www.isoapplication.com/" target="_top" class="btn-result-cta">Get a demo — fix this now →</a>
+    </div>
+
     <div class="lead-section">
       <div class="lead-heading">Get your full gap analysis — free</div>
       <div class="lead-sub">We'll send a personalised PDF with your full calculation breakdown, what it means for your next NABCB audit, and exactly how to correct it.</div>
@@ -171,17 +336,48 @@ footer a { color: var(--teal-mid); text-decoration: none; }
     </div>
   </div>
 </main>
+
+<!-- PLATFORM CTA SECTION -->
+<section class="platform-cta-section">
+  <div class="platform-cta-inner">
+    <div class="platform-cta-eyebrow">ISO Application® Platform</div>
+    <h2 class="platform-cta-title">This checker shows you if you're compliant.<br><em>ISO Application Platform keeps you compliant.</em></h2>
+    <p class="platform-cta-sub">Stop running manual checks. ISO Application Platform automates IAF MD5:2023 manday calculations, NABCB audit planning, certification body compliance management, and accreditation documentation — for every client, every cycle, automatically.</p>
+    <div class="platform-features">
+      <div class="platform-feature">Automates IAF MD5:2023 manday calculations</div>
+      <div class="platform-feature">NABCB audit program planning</div>
+      <div class="platform-feature">Multi-scheme, multi-site management</div>
+      <div class="platform-feature">Audit-ready compliance documentation</div>
+      <div class="platform-feature">GACI-aligned reporting</div>
+      <div class="platform-feature">Built for NABCB, UKAS, ANAB, DAkkS CBs</div>
+    </div>
+    <div class="platform-cta-btns">
+      <a href="https://www.isoapplication.com/" target="_top" class="btn-platform-lg primary">Explore ISO Application Platform →</a>
+      <a href="https://calendly.com/anushka-chaudhary-fusionpact/30min" target="_blank" class="btn-platform-lg secondary">Book a 30-min demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
 <div class="trust">
   <div class="trust-item">Based on IAF MD5:2023 (Issue 4)</div>
   <div class="trust-item">NABCB-aligned</div>
   <div class="trust-item">GACI compliant</div>
-  <div class="trust-item">Used by certification bodies across India</div>
+  <div class="trust-item">Used by certification bodies worldwide</div>
   <div class="trust-item">Completely free</div>
 </div>
+
+<!-- FOOTER -->
 <footer>
-  <p style="margin-bottom:6px"><strong style="color:var(--white)">ISO Application Platform</strong> — Built for certification bodies</p>
-  <p><a href="https://fusionpact.com" target="_blank">fusionpact.com</a> &nbsp;·&nbsp; Based on IAF MD5:2023 (Issue 4) · Global Accreditation Cooperation (GACI)</p>
+  <div class="footer-links">
+    <a href="https://www.isoapplication.com/" target="_top">ISO Application Platform</a>
+    <a href="https://fusionpact.com" target="_blank">Fusionpact Technologies</a>
+    <a href="https://calendly.com/anushka-chaudhary-fusionpact/30min" target="_blank">Book a Demo</a>
+  </div>
+  <p><strong style="color:var(--white)">ISO Application Platform</strong> — Built for certification bodies · <a href="https://fusionpact.com">fusionpact.com</a></p>
+  <p style="margin-top:6px;font-size:11px;color:#555">Based on IAF MD5:2023 (Issue 4) · Global Accreditation Cooperation (GACI)</p>
 </footer>
+
 <script>
 const IAF = [
   {min:1,    max:5,      b:{9001:1,   14001:1,   45001:1,   27001:1.5, 22000:1.5, 50001:1.5}, mf:1,   ca:0.5},
@@ -228,15 +424,15 @@ function runCheck() {
   if (!iaf) { alert('Employee count out of range. Please check your entry.'); return; }
   const gap = Math.round(((current - iaf) / iaf) * 1000) / 10;
   const absGap = Math.abs(gap);
-  let pillClass, icon, statusText, msg;
+  let pillClass, icon, statusText, msg, ctaId;
   if (absGap <= 5) {
-    pillClass = 'status-green'; icon = '✅'; statusText = 'GREEN — GACI Compliant';
+    pillClass = 'status-green'; icon = '✅'; statusText = 'GREEN — GACI Compliant'; ctaId = 'ctaGreen';
     msg = 'Your manday figure is within ±5% of the IAF MD5:2023 (Issue 4) minimum under Global Accreditation Cooperation. You are compliant. Review annually and after any significant client scope changes.';
   } else if (absGap <= 15) {
-    pillClass = 'status-amber'; icon = '⚠️'; statusText = 'AMBER — Review Recommended';
+    pillClass = 'status-amber'; icon = '⚠️'; statusText = 'AMBER — Review Recommended'; ctaId = 'ctaAmber';
     msg = `Your mandays are ${gap < 0 ? 'below' : 'above'} the IAF MD5:2023 minimum by ${absGap}%. This is not yet a formal non-conformance but would be flagged during a NABCB surveillance visit. Correct before your next audit cycle.`;
   } else {
-    pillClass = 'status-red'; icon = '🔴'; statusText = 'RED — Non-Compliant';
+    pillClass = 'status-red'; icon = '🔴'; statusText = 'RED — Non-Compliant'; ctaId = 'ctaRed';
     msg = `Your mandays deviate by ${absGap}% from the IAF MD5:2023 (Issue 4) minimum — this is a significant non-conformance risk. Immediate correction is required before your next client audit to avoid accreditation findings under GACI.`;
   }
   document.getElementById('statusPill').className = `status-pill ${pillClass} fade-in`;
@@ -245,6 +441,9 @@ function runCheck() {
   document.getElementById('mIAF').textContent = `${iaf}d`;
   document.getElementById('mGap').textContent = `${gap > 0 ? '+' : ''}${gap}%`;
   document.getElementById('explainBox').textContent = msg;
+  // Hide all CTAs, show the relevant one
+  ['ctaGreen','ctaAmber','ctaRed'].forEach(id => document.getElementById(id).style.display = 'none');
+  document.getElementById(ctaId).style.display = 'block';
   window._calcData = { emp, sites, std, complex, current, iaf, gap, status: statusText };
   const rc = document.getElementById('resultCard');
   rc.style.display = 'block';
