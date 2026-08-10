@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IAF Manday Audit Readiness Checker | ISO Application Platform</title>
-<meta name="description" content="Free tool for certification bodies worldwide: Check if your audit manday calculation is IAF MD5:2023 (Issue 4) compliant under Global Accreditation Cooperation. Instant GREEN/AMBER/RED status + free gap analysis PDF.">
+<meta name="description" content="Free tool for certification bodies worldwide: Check your audit manday calculation against the IAF MD5:2023 (Issue 4) baseline and 30%-reduction floor. Instant GREEN/AMBER/RED status + free gap analysis PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -114,7 +114,8 @@ nav { background: var(--white); border-bottom: 1px solid var(--gray-100); paddin
 .status-green { background: var(--green-light); color: var(--green); border: 1px solid #97C459; }
 .status-amber { background: var(--amber-light); color: var(--amber); border: 1px solid #EF9F27; }
 .status-red { background: var(--red-light); color: var(--red); border: 1px solid #F09595; }
-.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.4rem; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.4rem; }
+.explain-box ul { margin: 6px 0 0 18px; } .explain-box li { margin-bottom: 4px; }
 .metric { background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: var(--radius-sm); padding: 14px; text-align: center; }
 .metric-val { font-family: var(--serif); font-size: 26px; color: var(--gray-900); line-height: 1; margin-bottom: 4px; }
 .metric-label { font-size: 11px; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
@@ -212,12 +213,12 @@ footer a:hover { color: var(--teal); }
 
 <!-- HERO -->
 <section class="hero">
-  <div class="gaci-banner">🌐 Now aligned with Global Accreditation Cooperation (GACI) · Formerly IAF + ILAC · Operational Jan 2026</div>
+  <div class="gaci-banner">🌐 Based on IAF MD5:2023 (Issue 4) · IAF + ILAC are now the Global Accreditation Cooperation (Global ACI) · Operational Jan 2026</div>
   <div class="hero-tag">IAF MD5:2023 (Issue 4) · NABCB-Aligned · Takes 60 seconds</div>
   <h1>Is your audit manday calculation <em>truly</em> compliant?</h1>
   <p>Free checker for certification bodies and lead auditors worldwide. Instant result — no signup required.</p>
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num">20</div><div class="stat-label">IAF employee bands</div></div>
+    <div class="stat"><div class="stat-num">24</div><div class="stat-label">IAF employee bands</div></div>
     <div class="stat"><div class="stat-num">6</div><div class="stat-label">ISO standards covered</div></div>
     <div class="stat"><div class="stat-num">60s</div><div class="stat-label">To get your result</div></div>
   </div>
@@ -284,14 +285,17 @@ footer a:hover { color: var(--teal); }
   <div class="card" id="checkerCard">
     <div class="card-header"><div class="card-num">1</div><h2>Enter your client details</h2></div>
     <div class="grid2">
-      <div class="field"><label>Total employees (all sites)</label><input type="number" id="emp" placeholder="e.g. 150" min="1" max="999999" /></div>
+      <div class="field"><label>Total effective personnel (all sites)</label><input type="number" id="emp" placeholder="e.g. 150" min="1" max="999999" /><div style="font-size:11px;color:var(--gray-500);margin-top:4px">Count temporary &amp; contract staff as full; part-time at 0.5 FTE (IAF MD5 §1.9)</div></div>
       <div class="field"><label>Number of audit sites</label><input type="number" id="sites" placeholder="e.g. 1" min="1" max="99" /></div>
     </div>
     <div class="grid2">
       <div class="field"><label>ISO Standard</label><div class="select-wrap"><select id="std"><option value="">Select standard...</option><option value="ISO 9001">ISO 9001 — Quality Management</option><option value="ISO 14001">ISO 14001 — Environmental</option><option value="ISO 45001">ISO 45001 — OH&S</option><option value="ISO 27001">ISO 27001 — Information Security</option><option value="ISO 22000">ISO 22000 — Food Safety</option><option value="ISO 50001">ISO 50001 — Energy Management</option></select></div></div>
-      <div class="field"><label>Complex / High-risk processes?</label><div class="select-wrap"><select id="complex"><option value="no">No</option><option value="yes">Yes — regulated / multi-shift / high-risk</option></select></div></div>
+      <div class="field"><label>Risk / complexity category (IAF MD5)</label><div class="select-wrap"><select id="complex"><option value="low">Low — simple, low-risk processes</option><option value="medium" selected>Medium — typical (default)</option><option value="high">High — regulated / multi-shift / high-risk</option></select></div></div>
     </div>
-    <div class="field"><label>Your current manday figure for this client</label><input type="number" id="current" placeholder="e.g. 3.0" step="0.5" min="0.5" /></div>
+    <div class="grid2">
+      <div class="field"><label>Do all sites run similar processes?</label><div class="select-wrap"><select id="similar"><option value="yes" selected>Yes — same / repeated processes (MD1 sampling)</option><option value="no">No — different or complex processes per site</option></select></div></div>
+      <div class="field"><label>Your current manday figure for this client</label><input type="number" id="current" placeholder="e.g. 3.0" step="0.5" min="0.5" /></div>
+    </div>
     <button class="btn-primary" id="checkBtn" onclick="runCheck()">Calculate Audit Mandays →</button>
   </div>
 
@@ -300,10 +304,12 @@ footer a:hover { color: var(--teal); }
     <div id="statusPill" class="status-pill"></div>
     <div class="metrics">
       <div class="metric"><div class="metric-val" id="mCurrent">—</div><div class="metric-label">Your mandays</div></div>
-      <div class="metric"><div class="metric-val" id="mIAF">—</div><div class="metric-label">GACI minimum</div></div>
-      <div class="metric"><div class="metric-val" id="mGap">—</div><div class="metric-label">Gap %</div></div>
+      <div class="metric"><div class="metric-val" id="mIAF">—</div><div class="metric-label">IAF MD5 baseline</div></div>
+      <div class="metric"><div class="metric-val" id="mFloor">—</div><div class="metric-label">MD5 floor (−30%)</div></div>
+      <div class="metric"><div class="metric-val" id="mGap">—</div><div class="metric-label">Gap vs baseline</div></div>
     </div>
     <div class="explain-box" id="explainBox"></div>
+    <div class="explain-box" id="assumptionsBox" style="border-left-color:var(--gray-300);font-size:12.5px"></div>
 
     <!-- DYNAMIC PLATFORM CTA BASED ON RESULT -->
     <div class="result-platform-cta green-cta" id="ctaGreen">
@@ -311,7 +317,7 @@ footer a:hover { color: var(--teal); }
       <a href="https://www.isoapplication.com/" target="_top" class="btn-result-cta">Automate for your entire CB →</a>
     </div>
     <div class="result-platform-cta amber-cta" id="ctaAmber">
-      <p>⚠️ <strong>You're in the amber zone — a NABCB surveillance finding is likely.</strong> ISO Application Platform can automatically correct your manday calculations across all clients and generate audit-ready compliance reports before your next surveillance visit.</p>
+      <p>⚠️ <strong>You're below the IAF MD5 baseline — every reduction must be documented and justified (§3.9).</strong> ISO Application Platform calculates and documents justified manday reductions across all clients and generates audit-ready compliance reports before your next surveillance visit.</p>
       <a href="https://www.isoapplication.com/" target="_top" class="btn-result-cta">Fix it permanently with ISO Application →</a>
     </div>
     <div class="result-platform-cta red-cta" id="ctaRed">
@@ -348,7 +354,7 @@ footer a:hover { color: var(--teal); }
       <div class="platform-feature">NABCB audit program planning</div>
       <div class="platform-feature">Multi-scheme, multi-site management</div>
       <div class="platform-feature">Audit-ready compliance documentation</div>
-      <div class="platform-feature">GACI-aligned reporting</div>
+      <div class="platform-feature">Global ACI-aligned reporting</div>
       <div class="platform-feature">Built for NABCB, UKAS, ANAB, DAkkS CBs</div>
     </div>
     <div class="platform-cta-btns">
@@ -362,7 +368,7 @@ footer a:hover { color: var(--teal); }
 <div class="trust">
   <div class="trust-item">Based on IAF MD5:2023 (Issue 4)</div>
   <div class="trust-item">NABCB-aligned</div>
-  <div class="trust-item">GACI compliant</div>
+  <div class="trust-item">Global ACI-aware (IAF + ILAC)</div>
   <div class="trust-item">Used by certification bodies worldwide</div>
   <div class="trust-item">Completely free</div>
 </div>
@@ -375,76 +381,122 @@ footer a:hover { color: var(--teal); }
     <a href="https://calendly.com/isoapplication-fusionpact" target="_blank">Book a Demo</a>
   </div>
   <p><strong style="color:var(--white)">ISO Application Platform</strong> — Built for certification bodies · <a href="https://fusionpact.com">fusionpact.com</a></p>
-  <p style="margin-top:6px;font-size:11px;color:#555">Based on IAF MD5:2023 (Issue 4) · Global Accreditation Cooperation (GACI)</p>
+  <p style="margin-top:6px;font-size:11px;color:#555">Based on IAF MD5:2023 (Issue 4) · IAF + ILAC → Global Accreditation Cooperation (Global ACI)</p>
 </footer>
 
 <script>
-const IAF = [
-  {min:1,    max:5,      b:{9001:1,   14001:1,   45001:1,   27001:1.5, 22000:1.5, 50001:1.5}, mf:1,   ca:0.5},
-  {min:6,    max:10,     b:{9001:1.5, 14001:1.5, 45001:1.5, 27001:2,   22000:2,   50001:2},   mf:1,   ca:0.5},
-  {min:11,   max:25,     b:{9001:2,   14001:2,   45001:2,   27001:2.5, 22000:2.5, 50001:2.5}, mf:1.1, ca:0.5},
-  {min:26,   max:45,     b:{9001:2.5, 14001:2.5, 45001:2.5, 27001:3,   22000:3,   50001:3},   mf:1.2, ca:1},
-  {min:46,   max:85,     b:{9001:3,   14001:3,   45001:3,   27001:3.5, 22000:3.5, 50001:3.5}, mf:1.2, ca:1},
-  {min:86,   max:125,    b:{9001:3.5, 14001:3.5, 45001:3.5, 27001:4,   22000:4,   50001:4},   mf:1.3, ca:1},
-  {min:126,  max:175,    b:{9001:4,   14001:4,   45001:4,   27001:4.5, 22000:4.5, 50001:4.5}, mf:1.3, ca:1},
-  {min:176,  max:275,    b:{9001:4.5, 14001:4.5, 45001:4.5, 27001:5,   22000:5,   50001:5},   mf:1.3, ca:1.5},
-  {min:276,  max:425,    b:{9001:5,   14001:5,   45001:5.5, 27001:5.5, 22000:5.5, 50001:5.5}, mf:1.4, ca:1.5},
-  {min:426,  max:625,    b:{9001:5.5, 14001:5.5, 45001:6,   27001:6,   22000:6,   50001:6},   mf:1.4, ca:1.5},
-  {min:626,  max:875,    b:{9001:6,   14001:6,   45001:6.5, 27001:6.5, 22000:6.5, 50001:6.5}, mf:1.5, ca:2},
-  {min:876,  max:1175,   b:{9001:6.5, 14001:6.5, 45001:7,   27001:7,   22000:7,   50001:7},   mf:1.5, ca:2},
-  {min:1176, max:1550,   b:{9001:7,   14001:7,   45001:7.5, 27001:7.5, 22000:7.5, 50001:7.5}, mf:1.5, ca:2},
-  {min:1551, max:2025,   b:{9001:7.5, 14001:7.5, 45001:8,   27001:8,   22000:8,   50001:8},   mf:1.6, ca:2},
-  {min:2026, max:2675,   b:{9001:8,   14001:8,   45001:8.5, 27001:8.5, 22000:8.5, 50001:8.5}, mf:1.6, ca:2.5},
-  {min:2676, max:3450,   b:{9001:8.5, 14001:8.5, 45001:9,   27001:9,   22000:9,   50001:9},   mf:1.7, ca:2.5},
-  {min:3451, max:4350,   b:{9001:9,   14001:9,   45001:9.5, 27001:9.5, 22000:9.5, 50001:9.5}, mf:1.7, ca:2.5},
-  {min:4351, max:5450,   b:{9001:9.5, 14001:9.5, 45001:10,  27001:10,  22000:10,  50001:10},  mf:1.8, ca:3},
-  {min:5451, max:6800,   b:{9001:10,  14001:10,  45001:10.5,27001:10.5,22000:10.5,50001:10.5},mf:1.8, ca:3},
-  {min:6801, max:999999, b:{9001:10.5,14001:10.5,45001:11,  27001:11,  22000:11,  50001:11},  mf:2,   ca:3}
-];
-const STD_KEY = {'ISO 9001':'9001','ISO 14001':'14001','ISO 45001':'45001','ISO 27001':'27001','ISO 22000':'22000','ISO 50001':'50001'};
+/* ============================================================================
+   IAF MD5:2023 (Issue 4) calculation engine — ported from the ISO Application
+   Platform manday engine (single source of truth). Baselines are Stage 1 +
+   Stage 2 totals for INITIAL certification.
+   ============================================================================ */
 
-function calcIAF(emp, sites, std, complex) {
-  const row = IAF.find(r => emp >= r.min && emp <= r.max);
-  if (!row) return null;
-  const key = STD_KEY[std];
-  const base = row.b[key];
-  const mf = sites > 1 ? row.mf : 1;
-  const ca = complex === 'yes' ? row.ca : 0;
-  return Math.round((base * mf + ca) * 10) / 10;
+// --- ISO 9001 (QMS) — IAF MD5:2023 Table QMS 1 (medium-risk baseline) -------
+const QMS_BASE = [[5,1.5],[10,2],[15,2.5],[25,3],[45,4],[65,5],[85,6],[125,7],[175,8],[275,9],[425,10],[625,11],[875,12],[1175,13],[1550,14],[2025,15],[2675,16],[3450,17],[4350,18],[5450,19],[6800,20],[8500,21],[10700,22],[Infinity,22]];
+
+// --- ISO 14001 (EMS) — Table EMS 1: [max_fte, high, medium, low] ------------
+const EMS_BASE = [[5,3,2.5,2.5],[10,3.5,3,3],[15,4.5,3.5,3],[25,5.5,4.5,3.5],[45,7,5.5,4],[65,8,6,4.5],[85,9,7,5],[125,11,8,5.5],[175,12,9,6],[275,13,10,7],[425,15,11,8],[625,16,12,9],[875,17,13,10],[1175,19,15,11],[1550,20,16,12],[2025,21,17,12],[2675,23,18,13],[3450,25,19,14],[4350,27,20,15],[5450,28,21,16],[6800,30,23,17],[8500,32,25,19],[10700,34,27,20],[Infinity,34,27,20]];
+
+// --- ISO 45001 (OH&SMS) — Table OH&SMS 1: [max_fte, high, medium, low] ------
+const OHS_BASE = [[5,3,2.5,2.5],[10,3.5,3,3],[15,4.5,3.5,3],[25,5.5,4.5,3.5],[45,7,5.5,4],[65,8,6,4.5],[85,9,7,5],[125,11,8,5.5],[175,12,9,6],[275,13,10,7],[425,15,11,8],[625,16,12,9],[875,17,13,10],[1175,19,15,11],[1550,20,16,12],[2025,21,17,12],[2675,23,18,13],[3450,25,19,14],[4350,27,20,15],[5450,28,21,16],[6800,30,23,17],[8500,32,25,19],[10700,34,27,20],[Infinity,34,27,20]];
+
+// --- ISO 27001 (ISMS) — ISO/IEC 27006-based manpower table ------------------
+const ISMS_BASE = [[10,5],[25,7],[50,10],[100,13],[500,18],[Infinity,22]];
+const ISMS_FACTOR = { high: 1.2, medium: 1.0, low: 0.9 }; // corrective factor band
+
+// --- ISO 22000 (FSMS) — ISO 22003-1 style: Ts = D + H + T(FTE) --------------
+// D: basic on-site time (1.0–1.5 by food-category risk); H: HACCP studies
+// (1.0 assumed = 2–3 studies); T: additional time by employees.
+const FSMS_TFTE = [[5,0],[25,0.5],[50,0.75],[85,1],[125,1.5],[250,2],[500,2.5],[Infinity,3]];
+
+// --- ISO 50001 (EnMS) — ISO 50003-aligned, by complexity --------------------
+const ENMS_BASE = {
+  high:   [[5,3.5],[15,4.5],[25,5.5],[45,6.5],[65,7.5],[85,8.5],[125,9.5],[175,10.5],[Infinity,12]],
+  medium: [[5,3],[15,4],[25,5],[45,6],[65,7],[85,8],[125,9],[175,10],[Infinity,11]],
+  low:    [[5,2.5],[15,3.5],[25,4.5],[45,5.5],[65,6.5],[85,7.5],[125,8.5],[175,9.5],[Infinity,10]]
+};
+
+function lookup(fte, table) { for (const row of table) { if (fte <= row[0]) return row; } return table[table.length-1]; }
+function roundHalf(n) { return Math.round(n * 2) / 2; }
+
+// Returns { base, note } — base = S1+S2 initial-certification days for one
+// organisation (single-site), already adjusted for the chosen risk category.
+function baseDays(emp, std, risk) {
+  switch (std) {
+    case 'ISO 9001': {
+      // Table QMS 1 is the MEDIUM baseline; Table QMS 2: HIGH +15%, LOW −10%
+      const b = lookup(emp, QMS_BASE)[1];
+      const adj = risk === 'high' ? 0.15 : risk === 'low' ? -0.10 : 0;
+      return { base: b * (1 + adj), note: `Table QMS 1 baseline ${b}d` + (adj ? ` ${adj>0?'+':''}${Math.round(adj*100)}% risk category (Table QMS 2)` : '') };
+    }
+    case 'ISO 14001': { const r = lookup(emp, EMS_BASE); const b = risk==='high'?r[1]:risk==='low'?r[3]:r[2]; return { base: b, note: `Table EMS 1, ${risk} complexity column` }; }
+    case 'ISO 45001': { const r = lookup(emp, OHS_BASE); const b = risk==='high'?r[1]:risk==='low'?r[3]:r[2]; return { base: b, note: `Table OH&SMS 1, ${risk} complexity column` }; }
+    case 'ISO 27001': { const b = lookup(emp, ISMS_BASE)[1] * (ISMS_FACTOR[risk] || 1); return { base: b, note: `ISO/IEC 27006 manpower table × ${ISMS_FACTOR[risk]||1} corrective factor` }; }
+    case 'ISO 22000': { const D = risk==='high'?1.5:1.0; const H = 1.0; const T = lookup(emp, FSMS_TFTE)[1]; return { base: D + H + T, note: `ISO 22003-1: D ${D}d + HACCP ${H}d (2–3 studies assumed) + ${T}d employees` }; }
+    case 'ISO 50001': { const b = lookup(emp, ENMS_BASE[risk] || ENMS_BASE.medium)[1]; return { base: b, note: `ISO 50003-aligned table, ${risk} energy complexity` }; }
+    default: return null;
+  }
+}
+
+// Multi-site handling (IAF MD1 approximation)
+function applySites(base, sites, similar) {
+  if (sites <= 1) return { total: base, siteNote: '' };
+  const sampled = Math.ceil(Math.sqrt(sites));
+  if (similar === 'yes') {
+    return { total: base, siteNote: `Sites run similar processes → IAF MD1 sampling applies: audit head office + ~${sampled} sampled site${sampled>1?'s':''}, with total mandays distributed across them by site personnel. Total does not reduce below the single-organisation figure.` };
+  }
+  const total = base * (1 + 0.20 * (sites - 1));
+  return { total, siteNote: `Sites run different / complex processes → sampling does not apply and all ${sites} sites must be audited (indicative +20% per additional site; the exact figure depends on personnel at each site).` };
+}
+
+function calcMD5(emp, sites, std, risk, similar) {
+  const r = baseDays(emp, std, risk);
+  if (!r) return null;
+  const s = applySites(r.base, sites, similar);
+  const baseline = roundHalf(s.total);
+  const floor = roundHalf(s.total * 0.70); // IAF MD5 §3.9: max 30% reduction
+  return { baseline: Math.max(baseline, 1), floor: Math.max(floor, 1), calcNote: r.note, siteNote: s.siteNote };
 }
 
 function runCheck() {
   const emp = parseInt(document.getElementById('emp').value);
   const sites = parseInt(document.getElementById('sites').value) || 1;
   const std = document.getElementById('std').value;
-  const complex = document.getElementById('complex').value;
+  const risk = document.getElementById('complex').value;      // low | medium | high
+  const similar = document.getElementById('similar').value;   // yes | no
   const current = parseFloat(document.getElementById('current').value);
   if (!emp || !std || isNaN(current) || current <= 0) { alert('Please fill in all fields before checking.'); return; }
-  const iaf = calcIAF(emp, sites, std, complex);
-  if (!iaf) { alert('Employee count out of range. Please check your entry.'); return; }
-  const gap = Math.round(((current - iaf) / iaf) * 1000) / 10;
-  const absGap = Math.abs(gap);
+  const res = calcMD5(emp, sites, std, risk, similar);
+  if (!res) { alert('Employee count out of range. Please check your entry.'); return; }
+  const { baseline, floor } = res;
+  const gap = Math.round(((current - baseline) / baseline) * 1000) / 10;
   let pillClass, icon, statusText, msg, ctaId;
-  if (absGap <= 5) {
-    pillClass = 'status-green'; icon = '✅'; statusText = 'GREEN — GACI Compliant'; ctaId = 'ctaGreen';
-    msg = 'Your manday figure is within ±5% of the IAF MD5:2023 (Issue 4) minimum under Global Accreditation Cooperation. You are compliant. Review annually and after any significant client scope changes.';
-  } else if (absGap <= 15) {
-    pillClass = 'status-amber'; icon = '⚠️'; statusText = 'AMBER — Review Recommended'; ctaId = 'ctaAmber';
-    msg = `Your mandays are ${gap < 0 ? 'below' : 'above'} the IAF MD5:2023 minimum by ${absGap}%. This is not yet a formal non-conformance but would be flagged during a NABCB surveillance visit. Correct before your next audit cycle.`;
-  } else {
+  if (current < floor) {
     pillClass = 'status-red'; icon = '🔴'; statusText = 'RED — Non-Compliant'; ctaId = 'ctaRed';
-    msg = `Your mandays deviate by ${absGap}% from the IAF MD5:2023 (Issue 4) minimum — this is a significant non-conformance risk. Immediate correction is required before your next client audit to avoid accreditation findings under GACI.`;
+    msg = `Your ${current} mandays are below the absolute IAF MD5:2023 (Issue 4) floor of ${floor}d — even the maximum permissible 30% reduction (IAF MD5 §3.9) cannot justify this figure against the ${baseline}d baseline. This is a significant non-conformance risk: correct it before your next client audit to avoid accreditation findings.`;
+  } else if (current < baseline * 0.95) {
+    pillClass = 'status-amber'; icon = '⚠️'; statusText = 'AMBER — Justification Required'; ctaId = 'ctaAmber';
+    msg = `Your ${current} mandays sit below the IAF MD5:2023 baseline of ${baseline}d but above the −30% floor of ${floor}d. This is only defensible if every reduction factor is documented and justified per IAF MD5 §3.9 — expect your accreditation body to ask for that justification at the next surveillance visit.`;
+  } else {
+    pillClass = 'status-green'; icon = '✅'; statusText = 'GREEN — Meets IAF MD5 Baseline'; ctaId = 'ctaGreen';
+    msg = `Your ${current} mandays meet or exceed the IAF MD5:2023 (Issue 4) baseline of ${baseline}d for this client profile. Review annually and after any significant change to client scope, personnel, or processes.` + (current > baseline * 1.4 ? ` Note: you are more than 40% above the baseline — compliant, but potentially over-scoped.` : '');
   }
+  const assumptions = [res.calcNote, res.siteNote,
+    'Effective personnel: temporary & contract staff count as full; part-time counts at 0.5 FTE (IAF MD5 §1.9).',
+    'Figures are Stage 1 + Stage 2 totals for initial certification (surveillance ≈ ×0.33, recertification ≈ ×0.67).',
+    'Indicative estimate — a binding duration requires the full IAF MD5 / MD1 / MD11 assessment in the ISO Application Platform.'
+  ].filter(Boolean);
   document.getElementById('statusPill').className = `status-pill ${pillClass} fade-in`;
   document.getElementById('statusPill').textContent = `${icon} ${statusText}`;
   document.getElementById('mCurrent').textContent = `${current}d`;
-  document.getElementById('mIAF').textContent = `${iaf}d`;
+  document.getElementById('mIAF').textContent = `${baseline}d`;
+  document.getElementById('mFloor').textContent = `${floor}d`;
   document.getElementById('mGap').textContent = `${gap > 0 ? '+' : ''}${gap}%`;
   document.getElementById('explainBox').textContent = msg;
-  // Hide all CTAs, show the relevant one
+  document.getElementById('assumptionsBox').innerHTML = '<strong>Assumptions behind this estimate</strong><ul>' + assumptions.map(a => `<li>${a}</li>`).join('') + '</ul>';
   ['ctaGreen','ctaAmber','ctaRed'].forEach(id => document.getElementById(id).style.display = 'none');
   document.getElementById(ctaId).style.display = 'block';
-  window._calcData = { emp, sites, std, complex, current, iaf, gap, status: statusText };
+  window._calcData = { emp, sites, std, complex: risk, similar, current, iaf: baseline, floor, gap, status: statusText };
   const rc = document.getElementById('resultCard');
   rc.style.display = 'block';
   rc.classList.add('fade-in');
